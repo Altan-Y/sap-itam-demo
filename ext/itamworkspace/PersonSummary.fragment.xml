@@ -1,0 +1,8 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:i="itam.itamworkspace.ext.itamworkspace">
+  <i:Grid class="fleetSummary">
+    <VBox><Label text="Employee"/><Text class="fleetValue" text="{FirstName} {LastName}"/></VBox>
+    <VBox><Label text="Team"/><Text class="fleetValue" text="{Department} · {Location}"/></VBox>
+    <VBox><Label text="Role"/><Text class="fleetValue" text="{JobTitle}"/></VBox>
+    <VBox><Text text="Since {EmploymentStart}"/><ObjectStatus text="{= ${Active} ? 'Active' : 'Inactive' }" state="{= ${Active} ? 'Success' : 'None' }"/></VBox>
+  </i:Grid>
+</core:FragmentDefinition>

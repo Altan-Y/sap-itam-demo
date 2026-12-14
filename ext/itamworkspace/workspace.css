@@ -1,0 +1,507 @@
+.itamCanvas {
+  container-type: inline-size;
+  box-sizing: border-box;
+  padding: clamp(0.85rem, 2.1vw, 3rem);
+  margin: auto;
+  max-width: 192rem;
+  color: var(--sapTextColor);
+  font-variant-numeric: tabular-nums;
+}
+.itamCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.fleetMast {
+  grid-template-columns: 1fr minmax(17rem, 34%);
+  align-items: center;
+  gap: 0.8rem;
+}
+.itamCanvas .itamTitle {
+  font-size: clamp(1.7rem, 2.25vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  color: var(--sapTitleColor);
+}
+.itamCanvas .itamSub {
+  color: var(--sapContent_LabelColor);
+  font-size: 0.83rem;
+}
+.itamCanvas button:is(.fleetLine, .fleetMore),
+.fleetReadout button {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+.itamCanvas :is(.fleetLedger, .fleetReadout) button:focus-visible {
+  outline: 3px solid var(--sapContent_FocusColor);
+  outline-offset: -3px;
+}
+.fleetReadout {
+  --signal-C: #67ebc7;
+  --signal-W: #ffc555;
+  --signal-X: #ff7977;
+  --signal-U: #9aaac0;
+  display: grid;
+  grid-template-columns: minmax(24rem, 34%) 1fr;
+  background: #102d38;
+  color: #f5fcfc;
+  margin: 1.2rem 0 1.65rem;
+  border-radius: 0.45rem;
+  overflow: hidden;
+}
+.fleetDial {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 3rem);
+  padding: 1rem clamp(0.8rem, 2vw, 2.4rem);
+  background:
+    radial-gradient(#ffffff16 0.8px, transparent 1px) 0 0/10px 10px,
+    #093f47;
+}
+.fleetReadout .fleetRing {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  isolation: isolate;
+  border-radius: 50%;
+  width: clamp(7rem, 10vw, 11rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  background-color: #587581;
+}
+.fleetRing:before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: #093f47;
+  z-index: -1;
+}
+.fleetRing span {
+  font-size: clamp(1.6rem, 2vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.fleetRing small {
+  font-size: 0.74rem;
+  color: #c9e6e6;
+}
+.fleetLegend {
+  flex: 1;
+}
+.fleetLegend button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 0.6rem 1fr 1.4rem 2.2rem;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.46rem 0.2rem;
+  font-size: 0.88rem;
+}
+.fleetLegend i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.fleetLegend small,
+.fleetLegend b {
+  text-align: end;
+}
+.fleetLegend small {
+  color: #b4d7da;
+}
+.fleetNumbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fleetNumbers button {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1vw, 1.3rem);
+  padding: 0.9rem clamp(0.7rem, 1.6vw, 2rem);
+  border-inline-start: 1px solid #ffffff24;
+  border-bottom: 1px solid #ffffff24;
+}
+.fleetNumbers strong {
+  font-size: clamp(1.8rem, 2.4vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.fleetNumbers span {
+  font-size: clamp(0.85rem, 1vw, 1.12rem);
+  color: #e2eef2;
+  overflow-wrap: anywhere;
+}
+.fleetNumbers .bad strong {
+  color: var(--signal-X);
+}
+.fleetNumbers .warn strong {
+  color: var(--signal-W);
+}
+.fleetReadout button:hover {
+  background-color: #ffffff19;
+}
+.itamCanvas .fleetReadout button:focus-visible {
+  outline-color: white;
+}
+.fleetBody {
+  grid-template-columns: minmax(0, 2.1fr) minmax(21rem, 1fr);
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+.fleetSection,
+.itamBox {
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--sapGroup_ContentBackground);
+  border-top: 3px solid var(--sapTitleColor);
+  padding: 1.1rem clamp(0.85rem, 1.5vw, 1.75rem);
+}
+.fleetAgenda {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+  background: var(--sapGroup_ContentBackground);
+  border-top: 3px solid var(--sapLinkColor);
+}
+.fleetAgenda .fleetSection {
+  border: 0;
+  padding-top: 0.45rem;
+  padding-bottom: 0.6rem;
+}
+.itamCanvas .fleetKicker {
+  font: 600 0.72rem/1.5 monospace;
+  letter-spacing: 0.1em;
+  color: var(--sapLinkColor);
+  margin: 1rem clamp(0.85rem, 1.5vw, 1.75rem) 0;
+}
+.itamCanvas .itamHeading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+.fleetLedger {
+  container-type: inline-size;
+}
+.fleetLine {
+  display: grid;
+  align-items: center;
+  gap: 0.65rem;
+  grid-template-columns: 1.6fr 1fr 1.2fr 0.55fr 1fr;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.fleetAudit .fleetLine {
+  grid-template-columns: 1.7fr 1fr repeat(5, 0.82fr) 1.2fr 0.6fr 1.2fr;
+}
+.itamCanvas button.fleetLine {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--sapList_BorderColor);
+  font-size: 0.9rem;
+}
+.itamCanvas button.fleetLine:hover,
+.itamCanvas button.fleetMore:hover {
+  background: var(--sapList_Hover_Background);
+}
+.itamCanvas button.fleetMore {
+  color: var(--sapLinkColor);
+  padding: 1rem;
+}
+.fleetLabels {
+  color: var(--sapContent_LabelColor);
+  font-size: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--sapList_BorderColor);
+}
+.fleetName {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.fleetName b {
+  font:
+    600 0.97rem/1.5 Consolas,
+    monospace;
+  color: var(--sapLinkColor);
+}
+.fleetName small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--sapContent_LabelColor);
+}
+.fleetGlyph {
+  font-size: 1.3rem;
+  color: var(--sapContent_IconColor);
+}
+.fleetScore,
+.fleetFlag {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.fleetFlag small {
+  display: none;
+  color: var(--sapContent_LabelColor);
+  font-weight: normal;
+}
+.toneSuccess {
+  color: var(--sapPositiveTextColor);
+}
+.toneError {
+  color: var(--sapNegativeTextColor);
+}
+.toneWarning {
+  color: var(--sapCriticalTextColor);
+}
+.itamCards.fleetSummary {
+  display: grid;
+  width: min(82vw, 86rem);
+  max-width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 0.7rem 1.15rem;
+  border-inline-start: 4px solid #1cae9a;
+  background: var(--sapBackgroundColor);
+  box-sizing: border-box;
+}
+.fleetSummary > * {
+  min-width: 0;
+}
+.fleetSummary .fleetValue {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.itamCards.fleetDevices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.75rem;
+}
+.fleetDevice {
+  border-inline-start: 3px solid #1cae9a;
+  padding: 0.7rem 1rem;
+  background: var(--sapBackgroundColor);
+}
+@container (max-width: 70rem) {
+  .fleetBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fleetAgenda {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fleetAgenda .fleetKicker {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width: 61rem) {
+  .fleetAudit .fleetLabels {
+    display: none;
+  }
+  .fleetAudit button.fleetLine {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .fleetAudit .fleetName {
+    grid-column: span 3;
+  }
+  .fleetAudit .fleetCell:nth-child(2) {
+    grid-column: span 2;
+    text-align: end;
+  }
+  .fleetFlag small {
+    display: block;
+    font-size: 0.75rem;
+  }
+  .fleetAudit .fleetCell:nth-last-child(-n + 3):before {
+    display: block;
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--sapContent_LabelColor);
+  }
+  .fleetAudit .fleetCell:nth-last-child(3),
+  .fleetAudit .fleetCell:last-child {
+    grid-column: span 2;
+  }
+}
+@container (max-width: 55rem) {
+  .fleetReadout {
+    grid-template-columns: 1fr;
+  }
+  .fleetDial {
+    justify-content: center;
+    gap: 2.2rem;
+  }
+  .fleetLegend {
+    max-width: 22rem;
+  }
+  .fleetNumbers button {
+    padding: 0.8rem 1.2rem;
+  }
+}
+@container (max-width: 40rem) {
+  .itamCards:not(.fleetSummary):not(.fleetDevices),
+  .fleetAgenda {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .fleetReadout {
+    margin: 0.8rem 0;
+  }
+  .fleetDial {
+    gap: 0.8rem;
+    padding: 0.65rem;
+  }
+  .fleetReadout .fleetRing {
+    width: clamp(5rem, 27cqw, 7rem);
+  }
+  .fleetRing span {
+    font-size: 1.35rem;
+  }
+  .fleetRing small {
+    font-size: 0.65rem;
+  }
+  .fleetLegend button {
+    font-size: 0.8rem;
+    min-height: 2.2rem;
+    gap: 0.3rem;
+  }
+  .fleetNumbers button {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.28rem;
+    padding: 0.65rem;
+  }
+  .fleetNumbers span {
+    font-size: 0.8rem;
+  }
+  .fleetNumbers strong {
+    font-size: 1.45rem;
+  }
+  .fleetQueue .fleetLabels {
+    display: none;
+  }
+  .fleetQueue button.fleetLine {
+    grid-template-columns: 1.2fr 0.55fr 1fr;
+  }
+  .fleetQueue .fleetName {
+    grid-column: span 2;
+  }
+  .fleetQueue .fleetCell:nth-child(2) {
+    text-align: end;
+  }
+  .fleetQueue .fleetCell:nth-last-child(-n + 3):before {
+    display: block;
+    content: attr(data-label);
+    font-size: 0.73rem;
+    font-weight: 400;
+    color: var(--sapContent_LabelColor);
+  }
+  .fleetSection {
+    padding: 0.9rem;
+  }
+}
+@media (max-width: 900px) {
+  .itamCards.fleetSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    padding: 0.55rem 0.8rem;
+  }
+}
+@media (forced-colors: active) {
+  .fleetReadout button {
+    border: 1px solid ButtonText;
+  }
+}
+
+@container (max-width: 24rem) {
+  .fleetAudit button.fleetLine {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .fleetAudit .fleetName {
+    grid-column: span 4;
+  }
+  .fleetAudit .fleetFlag {
+    grid-column: span 2;
+  }
+  .fleetAudit .fleetCell:nth-last-child(-n + 3) {
+    grid-column: span 2;
+  }
+  .fleetAudit .fleetCell:nth-last-child(3) {
+    grid-column: 1/3;
+  }
+  .fleetLegend button {
+    min-height: 2.5rem;
+  }
+}
+@media (min-width: 1800px) {
+  .fleetBody {
+    grid-template-columns: minmax(0, 2.4fr) minmax(24rem, 1fr);
+  }
+  .fleetLine,
+  .itamCanvas button.fleetLine {
+    font-size: 1rem;
+  }
+  .fleetLedger .fleetName small {
+    font-size: 0.95rem;
+  }
+  .fleetSection {
+    padding-top: 1.5rem;
+  }
+}
+
+@container (min-width:70rem) and (max-width:97rem) {
+  .fleetBody:has(.fleetAudit) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fleetBody:has(.fleetAudit) .fleetAgenda {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fleetAgenda .fleetKicker {
+    grid-column: 1/-1;
+  }
+}
+@container (min-width:40rem) and (max-width:61rem) {
+  .fleetAudit button.fleetLine {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    row-gap: 0.2rem;
+  }
+  .fleetAudit .fleetName {
+    grid-column: span 3;
+  }
+  .fleetAudit .fleetCell:nth-child(2) {
+    grid-column: span 2;
+    text-align: start;
+  }
+  .fleetAudit .fleetFlag {
+    grid-column: span 1;
+    text-align: center;
+  }
+  .fleetAudit .fleetCell:nth-last-child(-n + 3) {
+    grid-column: span 3;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+}
+@media (min-width: 1900px) {
+  .itamCards.fleetDevices {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+  }
+  .fleetLegend {
+    max-width: 28rem;
+  }
+  .fleetDial {
+    justify-content: center;
+  }
+}

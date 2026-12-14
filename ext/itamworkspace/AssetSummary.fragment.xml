@@ -1,0 +1,8 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:i="itam.itamworkspace.ext.itamworkspace">
+  <i:Grid class="fleetSummary">
+    <VBox><Label text="Device"/><Text class="fleetValue" text="{Manufacturer} · {DeviceType}"/></VBox>
+    <VBox><Label text="Platform"/><Text class="fleetValue" text="{OperatingSystem} {OSVersion}"/></VBox>
+    <VBox><Label text="Warranty end"/><Text class="fleetValue" text="{WarrantyEnd}"/></VBox>
+    <VBox><Text text="{AssetStatusText}"/><ObjectStatus text="{ComplianceStatusText}" state="{= ${ComplianceStatus} === 'C' ? 'Success' : ${ComplianceStatus} === 'X' ? 'Error' : ${ComplianceStatus} === 'W' ? 'Warning' : 'None' }"/></VBox>
+  </i:Grid>
+</core:FragmentDefinition>

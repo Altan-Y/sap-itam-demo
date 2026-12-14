@@ -1,0 +1,113 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Communication.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata4/sap/zui_itam_o4_6058/srvd/sap/zui_itam_6058/0001/$metadata">
+        <edmx:Include Namespace="com.sap.gateway.srvd.zui_itam_6058.v0001" Alias="SAP__self"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+        <Annotations Target="SAP__self.AssetsType">
+  <Annotation Term="UI.SelectionFields"><Collection><PropertyPath>AssetStatus</PropertyPath><PropertyPath>ComplianceStatus</PropertyPath></Collection></Annotation>
+  <Annotation Term="UI.SelectionVariant" Qualifier="All">
+    <Record Type="UI.SelectionVariantType">
+      <PropertyValue Property="Text" String="All"/>
+      <PropertyValue Property="SelectOptions"><Collection></Collection></PropertyValue>
+    </Record>
+  </Annotation>
+  <Annotation Term="UI.SelectionVariant" Qualifier="Assigned">
+    <Record Type="UI.SelectionVariantType">
+      <PropertyValue Property="Text" String="Assigned"/>
+      <PropertyValue Property="SelectOptions"><Collection>
+        <Record Type="UI.SelectOptionType">
+          <PropertyValue Property="PropertyName" PropertyPath="AssetStatus"/>
+          <PropertyValue Property="Ranges"><Collection><Record Type="UI.SelectionRangeType">
+            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
+            <PropertyValue Property="Low" String="A"/>
+          </Record></Collection></PropertyValue>
+        </Record></Collection></PropertyValue>
+    </Record>
+  </Annotation>
+  <Annotation Term="UI.SelectionVariant" Qualifier="Critical">
+    <Record Type="UI.SelectionVariantType">
+      <PropertyValue Property="Text" String="Critical"/>
+      <PropertyValue Property="SelectOptions"><Collection>
+        <Record Type="UI.SelectOptionType">
+          <PropertyValue Property="PropertyName" PropertyPath="ComplianceStatus"/>
+          <PropertyValue Property="Ranges"><Collection><Record Type="UI.SelectionRangeType">
+            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
+            <PropertyValue Property="Low" String="X"/>
+          </Record></Collection></PropertyValue>
+        </Record></Collection></PropertyValue>
+    </Record>
+  </Annotation>
+  <Annotation Term="UI.SelectionVariant" Qualifier="Unchecked">
+    <Record Type="UI.SelectionVariantType">
+      <PropertyValue Property="Text" String="Not checked"/>
+      <PropertyValue Property="SelectOptions"><Collection>
+        <Record Type="UI.SelectOptionType">
+          <PropertyValue Property="PropertyName" PropertyPath="ComplianceStatus"/>
+          <PropertyValue Property="Ranges"><Collection><Record Type="UI.SelectionRangeType">
+            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
+            <PropertyValue Property="Low" String="U"/>
+          </Record></Collection></PropertyValue>
+        </Record></Collection></PropertyValue>
+    </Record>
+  </Annotation>
+</Annotations>
+<Annotations Target="SAP__self.EmployeesType">
+  <Annotation Term="UI.SelectionFields"><Collection><PropertyPath>Department</PropertyPath><PropertyPath>Active</PropertyPath></Collection></Annotation>
+  <Annotation Term="UI.SelectionVariant" Qualifier="All">
+    <Record Type="UI.SelectionVariantType">
+      <PropertyValue Property="Text" String="All"/>
+      <PropertyValue Property="SelectOptions"><Collection></Collection></PropertyValue>
+    </Record>
+  </Annotation>
+  <Annotation Term="UI.SelectionVariant" Qualifier="Active">
+    <Record Type="UI.SelectionVariantType">
+      <PropertyValue Property="Text" String="Active"/>
+      <PropertyValue Property="SelectOptions"><Collection>
+        <Record Type="UI.SelectOptionType">
+          <PropertyValue Property="PropertyName" PropertyPath="Active"/>
+          <PropertyValue Property="Ranges"><Collection><Record Type="UI.SelectionRangeType">
+            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
+            <PropertyValue Property="Low" Bool="true"/>
+          </Record></Collection></PropertyValue>
+        </Record></Collection></PropertyValue>
+    </Record>
+  </Annotation>
+  <Annotation Term="UI.SelectionVariant" Qualifier="Inactive">
+    <Record Type="UI.SelectionVariantType">
+      <PropertyValue Property="Text" String="Inactive"/>
+      <PropertyValue Property="SelectOptions"><Collection>
+        <Record Type="UI.SelectOptionType">
+          <PropertyValue Property="PropertyName" PropertyPath="Active"/>
+          <PropertyValue Property="Ranges"><Collection><Record Type="UI.SelectionRangeType">
+            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
+            <PropertyValue Property="Low" Bool="false"/>
+          </Record></Collection></PropertyValue>
+        </Record></Collection></PropertyValue>
+    </Record>
+  </Annotation>
+</Annotations>
+<Annotations Target="com.sap.gateway.srvd.zui_itam_6058.v0001.retireAsset(com.sap.gateway.srvd.zui_itam_6058.v0001.AssetsType)"><Annotation Term="Common.IsActionCritical" Bool="true"/></Annotations>
+<Annotations Target="com.sap.gateway.srvd.zui_itam_6058.v0001.returnDevice(com.sap.gateway.srvd.zui_itam_6058.v0001.AssignmentsType)"><Annotation Term="Common.IsActionCritical" Bool="true"/></Annotations>
+<Annotations Target="SAP__self.ComplianceChecksType/ComplianceScore"><Annotation Term="Common.Label" String="Score"/></Annotations>
+<Annotations Target="SAP__self.ComplianceChecksType/ComplianceResult"><Annotation Term="Common.Label" String="Result"/></Annotations>
+<Annotations Target="SAP__self.ComplianceChecksType/RemediationRequired"><Annotation Term="Common.Label" String="Fix required"/></Annotations>
+<Annotations Target="SAP__self.ComplianceChecksType/NextCheckDate"><Annotation Term="Common.Label" String="Next check"/></Annotations>
+<Annotations Target="SAP__self.AssignmentsType/AssignmentStatus"><Annotation Term="Common.Label" String="Status"/></Annotations>
+</Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

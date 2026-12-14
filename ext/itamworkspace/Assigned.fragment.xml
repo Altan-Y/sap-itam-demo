@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:i="itam.itamworkspace.ext.itamworkspace">
+  <VBox busy="{devices>/busy}">
+    <Text visible="{= !${devices>/rows}.length }" text="{devices>/empty}"/>
+    <i:Grid items="{devices>/rows}" class="fleetDevices">
+      <VBox class="fleetDevice">
+        <Link text="{devices>AssetTag} · {devices>Model}" wrapping="true" press=".extension.itam.itamworkspace.ext.itamworkspace.ObjectExtension.onDevice"/>
+        <Text text="{devices>DeviceType} · {devices>OperatingSystem} {devices>OSVersion}"/>
+        <Text text="Warranty end &#183; {devices>WarrantyEnd}"/>
+        <ObjectStatus title="Compliance" text="{devices>ComplianceStatusText}" state="{= ${devices>ComplianceStatus} === 'C' ? 'Success' : ${devices>ComplianceStatus} === 'X' ? 'Error' : ${devices>ComplianceStatus} === 'W' ? 'Warning' : 'None' }"/>
+      </VBox>
+    </i:Grid>
+  </VBox>
+</core:FragmentDefinition>

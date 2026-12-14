@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://ui5.sap.com data: blob:; script-src 'self' https://ui5.sap.com 'unsafe-eval'; style-src 'self' https://ui5.sap.com 'unsafe-inline'; connect-src 'self' https://ui5.sap.com; object-src 'none'; base-uri 'self'">
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ITAM Workspace</title>
+    <style>
+        html, body, body > div, #container, #container-uiarea {
+            height: 100%;
+        }
+    </style>
+    <script src="./start.js" defer></script>
+</head>
+<body class="sapUiBody sapUiSizeCompact" id="content">
+    <div
+        data-sap-ui-component
+        data-name="itam.itamworkspace"
+        data-id="container"
+        data-settings='{"id" : "itam.itamworkspace"}'
+        data-handle-validation="true"
+    ></div>
+</body>
+</html>

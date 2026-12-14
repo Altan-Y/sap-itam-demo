@@ -1,0 +1,73 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:i="itam.itamworkspace.ext.itamworkspace">
+<Page id="workspacePage" busy="{w>/busy}" busyIndicatorDelay="150">
+  <customHeader>
+    <OverflowToolbar>
+      <Button icon="sap-icon://menu2" tooltip="Workspace menu and appearance" press=".onMenu"/>
+      <Title text="{w>/page}" level="H2"/>
+      <ToolbarSpacer/>
+      <Button icon="sap-icon://home" text="Home" visible="{w>/compliance}" press=".onHome"/>
+      <Button icon="sap-icon://laptop" text="Assets" press=".onAssets"/>
+      <Button icon="sap-icon://group" text="Employees" press=".onEmployees"/>
+      <Button icon="sap-icon://shield" text="Compliance" visible="{= !${w>/compliance} }" press=".onCompliance"/>
+      <Button icon="sap-icon://refresh" tooltip="Refresh live data" press=".onRefresh"/>
+    </OverflowToolbar>
+  </customHeader>
+  <content>
+    <VBox class="itamCanvas" width="100%">
+      <Breadcrumbs currentLocationText="Compliance" visible="{w>/compliance}"><Link text="Home" press=".onHome"/></Breadcrumbs>
+
+      <i:Grid class="fleetMast">
+        <VBox><Title level="H1" text="{w>/heading}" class="itamTitle" wrapping="true"/><Text text="{w>/stamp}" class="itamSub"/></VBox>
+        <SearchField id="global" placeholder="Search devices and employees" liveChange=".onSearch" search=".onSearch"/>
+      </i:Grid>
+      <MessageStrip type="Error" showIcon="true" visible="{= !!${w>/error} }" text="{w>/error}"/>
+<VBox visible="{w>/filtered}" class="itamBox sapUiSmallMarginTop">
+        <FlexBox wrap="Wrap" justifyContent="SpaceBetween" alignItems="Center">
+          <Title text="{w>/filterTitle}" wrapping="true" level="H2"/>
+          <Button id="clearResults" text="Clear" icon="sap-icon://decline" press=".onClear"/>
+        </FlexBox>
+        <List growing="true" growingThreshold="10" items="{w>/results}" noDataText="No matching records">
+          <CustomListItem>
+            <HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiTinyMargin">
+              <VBox><Link text="{w>title}" wrapping="true" press=".onOpen"/><Text text="{w>description}"/><ObjectStatus text="{w>info}" state="{w>state}"/></VBox>
+              <ToggleButton visible="{= !!${w>AssetUUID} }" icon="{= ${w>star} ? 'sap-icon://favorite' : 'sap-icon://unfavorite' }" tooltip="Favorite device" pressed="{path:'w>star',mode:'OneWay'}" press=".onStar"/>
+            </HBox>
+          </CustomListItem>
+        </List>
+      </VBox>
+      <i:Tiles tiles="{w>/tiles}" bars="{w>/bars}" choose=".onChoose"/>
+      <i:Grid class="fleetBody">
+        <VBox class="fleetSection">
+          <Title level="H2" class="itamHeading" text="{= ${w>/compliance} ? 'Latest device checks' : 'Attention required' }" wrapping="true"/>
+          <i:Register rows="{w>/register}" audit="{w>/compliance}" openDevice=".onDevice"/>
+          <Button type="Transparent" text="Review compliance" icon="sap-icon://shield" press=".onCompliance" visible="{= !${w>/compliance} }"/>
+        </VBox>
+        <i:Grid class="fleetAgenda">
+          <Text text="NEXT 30 DAYS + OVERDUE" class="fleetKicker"/>
+          <VBox class="fleetSection"><Title level="H2" text="Scheduled checks" wrapping="true" class="itamHeading"/><List growing="true" growingThreshold="10" items="{w>/checks}" noDataText="No checks due in this period">
+            <StandardListItem title="{w>title}" description="{w>description}" info="{w>info}" infoState="{w>state}" type="Navigation" press=".onOpen"/>
+          </List></VBox><VBox class="fleetSection"><Title level="H2" text="Warranty expirations" wrapping="true" class="itamHeading"/><List growing="true" growingThreshold="10" items="{w>/warranty}" noDataText="No warranties expiring in this period">
+            <StandardListItem title="{w>title}" description="{w>description}" info="{w>info}" infoState="{w>state}" type="Navigation" press=".onOpen"/>
+          </List></VBox>
+        </i:Grid>
+      </i:Grid>
+      <Panel expandable="true" expanded="{w>/expanded}" expand=".onExpand" headerText="Quick access" visible="{= !${w>/compliance} }">
+        <i:Grid>
+          <VBox class="fleetSection">
+          <Title text="Favorites" level="H2" wrapping="true" class="itamHeading"/>
+          <List growing="true" growingThreshold="10" items="{w>/favorites}" noDataText="Select the star in device search results to add a favorite">
+            <StandardListItem title="{w>title}" description="{w>description}" info="{w>info}" infoState="{w>state}" type="Navigation" press=".onOpen"/>
+          </List>
+        </VBox>
+          <VBox class="fleetSection">
+          <Title text="Recently visited" level="H2" wrapping="true" class="itamHeading"/>
+          <List growing="true" growingThreshold="10" items="{w>/recent}" noDataText="Open a device to see it here">
+            <StandardListItem title="{w>title}" description="{w>description}" info="{w>info}" infoState="{w>state}" type="Navigation" press=".onOpen"/>
+          </List>
+        </VBox>
+        </i:Grid>
+      </Panel>
+    </VBox>
+  </content>
+</Page>
+</core:FragmentDefinition>
